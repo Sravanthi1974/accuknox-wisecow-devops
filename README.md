@@ -100,33 +100,42 @@ kubectl get services
 
 ## 3. CI/CD Using GitHub Actions
 
-Created a GitHub Actions workflow at:
+Implemented a GitHub Actions workflow to automate Docker image building and publishing to GitHub Container Registry (GHCR).
+
+Workflow file:
 
 `.github/workflows/docker-build.yml`
 
-The workflow performs the following steps:
+### Workflow execution steps
 
-1. Checks out the repository.
-2. Authenticates with GitHub Container Registry.
+1. Checks out the source code from the GitHub repository.
+2. Authenticates with GitHub Container Registry using `GITHUB_TOKEN`.
 3. Sets up Docker Buildx.
-4. Builds the Docker image.
+4. Builds the Wisecow Docker image.
 5. Pushes the image to GHCR.
 
-The workflow is triggered when changes are pushed to the `main` branch. It can also be started manually using the GitHub Actions interface.
+### Workflow triggers
 
-### Docker image
+- Automatically runs when code is pushed to the `main` branch.
+- Can also be triggered manually through the GitHub Actions interface.
+
+### Published Docker image
 
 ```text
 ghcr.io/sravanthi1974/accuknox-wisecow-devops:latest
 ```
 
-### Pull the image
+### Pull the published image
 
 ```bash
 docker pull ghcr.io/sravanthi1974/accuknox-wisecow-devops:latest
 ```
 
-Note: The GitHub Actions workflow automates image building and publishing. Kubernetes deployment is applied manually to the local Docker Desktop cluster.
+### Continuous Deployment Status
+
+The Docker image build and publishing process is automated through GitHub Actions. Kubernetes deployment to the local Docker Desktop cluster is currently performed manually using the Kubernetes manifests.
+
+Automatic Kubernetes deployment is an additional challenge goal and has not been implemented in this version.
 
 ## 4. HTTPS/TLS Configuration
 
